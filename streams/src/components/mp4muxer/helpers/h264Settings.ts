@@ -75,7 +75,7 @@ export const h264Settings = (
   // The remaining sets are all PPS to support more than one.
   const pps = parameterSets.slice(1)
 
-  const parsedSps = new SPSParser(sps[0].buffer).parse()
+  const parsedSps = new SPSParser(sps[0].buffer as ArrayBuffer).parse()
   // If media framerate is missing in SDP, it is not possible to calculate
   // the frame duration. Use a fallback value (90000 Hz / 25 fps)
   const FALLBACK_FRAME_DURATION = 3600

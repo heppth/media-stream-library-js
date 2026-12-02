@@ -42,3 +42,6 @@ __pycache__/
 !.github/
 /.vs
 *.tgz
+
+# Test build output
+dist-test/

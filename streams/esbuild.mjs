@@ -10,88 +10,45 @@ if (!existsSync(buildDir)) {
   mkdirSync(buildDir)
 }
 
-const browserBundles = [
-  {
-    format: 'esm',
-    name: 'browser-esm.js',
-    external: ['debug', 'ts-md5', 'ws'],
-    inject: ['polyfill.mjs'],
-  },
-  {
-    format: 'cjs',
-    name: 'browser-cjs.js',
-    external: ['debug', 'ts-md5', 'ws'],
-    inject: ['polyfill.mjs'],
-  },
-  {
-    format: 'esm',
-    name: 'browser-light-esm.js',
-    external: ['buffer', 'debug', 'process', 'stream', 'ts-md5', 'ws'],
-  },
-  {
-    format: 'cjs',
-    name: 'browser-light-cjs.js',
-    external: ['buffer', 'debug', 'process', 'stream', 'ts-md5', 'ws'],
-  },
-]
-
-for (const { format, name, external, inject } of browserBundles) {
-  buildSync({
-    platform: 'browser',
-    entryPoints: ['src/index.browser.ts'],
-    outfile: join(buildDir, name),
-    format,
-    // Needed because readable-stream (needed by stream-browserify) still references global.
-    // There are issues on this, but they get closed, so unsure if this will ever change.
-    define: {
-      global: 'window',
-      process: 'process_browser',
-    },
-    inject,
-    external,
-    bundle: true,
-    minify: false,
-    sourcemap: true,
-    // avoid a list of browser targets by setting a common baseline ES level
-    target: 'es2015',
-  })
-}
-
-const nodeBundles = [
-  { format: 'esm', name: 'node.mjs' },
-  { format: 'cjs', name: 'node.cjs' },
-]
-
-for (const { format, name } of nodeBundles) {
-  buildSync({
-    platform: 'node',
-    entryPoints: ['src/index.node.ts'],
-    outfile: join(buildDir, name),
-    format,
-    external: ['stream', 'buffer', 'process', 'ws'],
-    bundle: true,
-    minify: false,
-    sourcemap: true,
-    target: 'node20',
-  })
-}
-
-buildSync({
+// Needed because readable-stream (used by stream-browserify) still references
+// `global`, and the bundled code expects a `process` object.
+const common = {
   platform: 'browser',
   entryPoints: ['src/index.browser.ts'],
-  outfile: join(buildDir, 'media-stream-library.min.js'),
-  format: 'iife',
-  globalName: 'mediaStreamLibrary',
-  // Needed because readable-stream (needed by stream-browserify) still references global.
-  // There are issues on this, but they get closed, so unsure if this will ever change.
-  define: {
-    global: 'window',
-    process: 'process_browser',
-  },
-  inject: ['polyfill.mjs'],
   bundle: true,
-  minify: true,
   sourcemap: true,
   // avoid a list of browser targets by setting a common baseline ES level
   target: 'es2015',
-})
+}
+
+const withPolyfills = {
+  alias: { stream: 'stream-browserify' },
+  define: { global: 'window', process: 'process_browser' },
+  inject: ['polyfill.mjs'],
+}
+
+const bundles = [
+  { format: 'esm', outfile: 'browser-esm.js', ...withPolyfills },
+  { format: 'cjs', outfile: 'browser-cjs.js', ...withPolyfills },
+  {
+    format: 'esm',
+    outfile: 'browser-light-esm.js',
+    external: ['buffer', 'process', 'stream'],
+  },
+  {
+    format: 'cjs',
+    outfile: 'browser-light-cjs.js',
+    external: ['buffer', 'process', 'stream'],
+  },
+  {
+    format: 'iife',
+    outfile: 'media-stream-library.min.js',
+    globalName: 'mediaStreamLibrary',
+    minify: true,
+    ...withPolyfills,
+  },
+]
+
+for (const { outfile, ...options } of bundles) {
+  buildSync({ ...common, ...options, outfile: join(buildDir, outfile) })
+}

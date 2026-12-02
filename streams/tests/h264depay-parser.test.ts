@@ -27,7 +27,7 @@ describe('h264 parser', (test) => {
     assert.is((ctx.h264Parser as any)._buffer.length, 0)
 
     if (msg === null) {
-      throw new AssertionError()
+      throw new AssertionError({ message: 'expected a message' })
     }
     assert.is(msg.timestamp, 547056949)
     assert.is(msg.type, MessageType.H264)
@@ -62,7 +62,7 @@ describe('h264 parser', (test) => {
     assert.is.not(msg, null)
 
     if (msg === null) {
-      throw new AssertionError()
+      throw new AssertionError({ message: 'expected a message' })
     }
     assert.is(msg.timestamp, 153026579)
     assert.is(msg.type, MessageType.H264)

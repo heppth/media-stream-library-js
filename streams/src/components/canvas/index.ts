@@ -207,7 +207,7 @@ export class CanvasSink extends Sink {
           // as we initialized the scheduler with 0).
           const presentationTime =
             (1000 * (timestamp - firstTimestamp)) / clockrate
-          const blob = new window.Blob([msg.data], { type: 'image/jpeg' })
+          const blob = new window.Blob([msg.data as Uint8Array<ArrayBuffer>], { type: 'image/jpeg' })
 
           // If the actual UTC time of the start of presentation isn't known yet,
           // and we do have an ntpTimestamp, then compute it here and notify.

@@ -1,4 +1,4 @@
-import debug from 'debug'
+import debug from '../../utils/debug'
 
 import { payload, payloadType, timestamp } from '../../utils/protocols/rtp'
 import { H264Message, MessageType, RtpMessage } from '../message'

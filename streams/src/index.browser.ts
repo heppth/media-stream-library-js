@@ -1,9 +1,4 @@
-import * as components from './components/index.browser'
-import * as pipelines from './pipelines/index.browser'
-import * as utils from './utils/index.browser'
-
-export { components, pipelines, utils }
-
+// Slim build: only the components needed to play RTSP-over-WebSocket
+// streams (H.264 via MSE, MJPEG via canvas).
 export * from './components/index.browser'
-export * from './pipelines/index.browser'
 export * from './utils/index.browser'

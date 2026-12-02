@@ -1,4 +1,4 @@
-import debug from 'debug'
+import debug from '../../utils/debug'
 
 import { Transform } from 'stream'
 

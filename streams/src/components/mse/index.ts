@@ -1,4 +1,4 @@
-import registerDebug from 'debug'
+import registerDebug from '../../utils/debug'
 
 import { Readable, Writable } from 'stream'
 
@@ -88,7 +88,7 @@ export class MseSink extends Sink {
                 incoming.emit('error')
               }
               try {
-                sourceBuffer.appendBuffer(msg.data)
+                sourceBuffer.appendBuffer(msg.data as Uint8Array<ArrayBuffer>)
               } catch (err) {
                 debug('failed to append to SourceBuffer: ', err, msg)
               }
@@ -102,7 +102,7 @@ export class MseSink extends Sink {
                 : this._lastCheckpointTime
 
             try {
-              sourceBuffer?.appendBuffer(msg.data)
+              sourceBuffer?.appendBuffer(msg.data as Uint8Array<ArrayBuffer>)
             } catch (e) {
               debug('failed to append to SourceBuffer: ', e, msg)
             }

@@ -1,5 +1,14 @@
-## [13.3.3](https://github.com/AxisCommunications/media-stream-library-js/compare/02a3a6da7f99c6b15b8901d2b360b5f50c266cb2..02a3a6da7f99c6b15b8901d2b360b5f50c266cb2) (2025-01-12T19:36:03.869Z)
+## 13.3.3-slim1
 
-### 🚧 Maintenance
+- Reduced the repository to the `streams` package and the browser build only.
+- Kept only WSSource, RtspParser, H264Depay, Mp4Muxer, MseSink, JPEGDepay and
+  CanvasSink (plus protocol helpers, Clock and Scheduler).
+- Removed runtime dependencies `ws`, `ts-md5`, `debug`, `process`
+  (`process`/`buffer`/`stream-browserify` are bundled as before).
+- Replaced `tsx` test runner with an esbuild-based script.
+- Updated esbuild 0.23 → 0.28, TypeScript 5.5 → 5.9, jsdom 24 → 31.
+- `media-stream-library.min.js`: 160 KiB → 125 KiB (gzip 48 → 38 KiB).
 
-  - undefined ([02a3a6d](https://github.com/AxisCommunications/media-stream-library-js/commit/))
+## 13.3.3 (upstream)
+
+See https://github.com/AxisCommunications/media-stream-library-js
